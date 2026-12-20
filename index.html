@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HowIGotIn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #0E1B32;
+      padding: 24px;
+      overflow: hidden;
+      background-color: #d8dce8;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.35) 45%, rgba(255,255,255,0.15) 100%),
+        url('abuja.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    .welcome {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .welcome.leaving {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.985);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+    .brand-text {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0E1B32;
+    }
+    h1 {
+      font-size: clamp(56px, 9vw, 96px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 18px;
+      color: #0E1B32;
+    }
+    .subtitle {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 24px;
+      color: #0E1B32;
+    }
+    .divider {
+      width: 74px;
+      height: 3px;
+      background-color: #0E1B32;
+      border-radius: 999px;
+      margin: 0 auto 26px;
+    }
+    button {
+      background-color: #0E1B32;
+      color: #ffffff;
+      border: none;
+      padding: 16px 34px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(14, 27, 50, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.04);
+    }
+    /* Voile lumineux de transition */
+    .page-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: radial-gradient(circle at center, rgba(255, 250, 244, 0.96) 0%, rgba(255, 244, 235, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+    .page-veil.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (max-width: 480px) {
+      .brand-logo { width: 50px; height: 50px; }
+      .brand-text { font-size: 24px; }
+      .subtitle { font-size: 17px; }
+      button { font-size: 16px; padding: 14px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="welcome" id="welcome">
+    <div class="brand">
+      <img class="brand-logo" src="logo.png" alt="Logo HowIGotIn">
+      <span class="brand-text">HowIGotIn</span>
+    </div>
+    <h1>Welcome</h1>
+    <p class="subtitle">
+      Explore real student experiences<br>
+      and find your path to internship success.
+    </p>
+    <div class="divider"></div>
+    <button id="letsGo">Let’s go &rarr;</button>
+  </main>
+  <!-- Voile de transition -->
+  <div class="page-veil" id="pageVeil"></div>
+  <script>
+    const letsGo = document.getElementById('letsGo');
+    const welcome = document.getElementById('welcome');
+    const pageVeil = document.getElementById('pageVeil');
+    letsGo.addEventListener('click', () => {
+      // 1. On fait disparaître doucement le contenu
+      welcome.classList.add('leaving');
+      // 2. Le voile lumineux monte par-dessus
+      pageVeil.classList.add('active');
+      // 3. Après le fondu, on va sur home.html
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 550);
+    });
+  </script>
+</body>
+</html>
