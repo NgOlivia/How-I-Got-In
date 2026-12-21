@@ -96,12 +96,11 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(14, 27, 50, 0.28);
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.2s ease;
     }
     button:hover {
       transform: scale(1.04);
     }
-    /* Voile lumineux de transition */
     .page-veil {
       position: fixed;
       inset: 0;
@@ -139,18 +138,14 @@
     <div class="divider"></div>
     <button id="letsGo">Let’s go &rarr;</button>
   </main>
-  <!-- Voile de transition -->
   <div class="page-veil" id="pageVeil"></div>
   <script>
     const letsGo = document.getElementById('letsGo');
     const welcome = document.getElementById('welcome');
     const pageVeil = document.getElementById('pageVeil');
     letsGo.addEventListener('click', () => {
-      // 1. On fait disparaître doucement le contenu
       welcome.classList.add('leaving');
-      // 2. Le voile lumineux monte par-dessus
       pageVeil.classList.add('active');
-      // 3. Après le fondu, on va sur home.html
       setTimeout(() => {
         window.location.href = 'home.html';
       }, 550);

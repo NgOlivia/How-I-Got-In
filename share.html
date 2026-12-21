@@ -8,11 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', Arial, sans-serif;
       min-height: 100vh;
@@ -30,237 +26,113 @@
       display: flex;
       flex-direction: column;
     }
-    /* Entrée douce */
-    .top-bar,
-    .share-hero {
+    .top-bar, .share-hero {
       opacity: 0;
       transform: translateY(12px);
       animation: fadeUp 0.7s ease forwards;
     }
-    .share-hero {
-      animation-delay: 0.12s;
-    }
-    @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    /* Voile qui se dissout au chargement */
+    .share-hero { animation-delay: 0.12s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
     .page-veil {
-      position: fixed;
-      inset: 0;
-      z-index: 99;
+      position: fixed; inset: 0; z-index: 99;
       background: radial-gradient(circle at center, rgba(255, 250, 244, 0.96) 0%, rgba(255, 244, 235, 0.92) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      opacity: 1;
-      pointer-events: none;
-      transition: opacity 0.7s ease;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      opacity: 1; pointer-events: none; transition: opacity 0.7s ease;
     }
-    .page-veil.hidden {
-      opacity: 0;
-    }
-    /* --- Barre du haut --- */
+    .page-veil.hidden { opacity: 0; }
     .top-bar {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
       padding: 6px 0 20px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: inherit;
-    }
-    .brand-logo {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-    }
-    .brand-text {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #0E1B32;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-logo { width: 52px; height: 52px; object-fit: contain; }
+    .brand-text { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: #0E1B32; }
     .location-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px;
       background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.85);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #0E1B32;
+      padding: 8px 16px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; color: #0E1B32;
       box-shadow: 0 4px 14px rgba(14, 27, 50, 0.08);
     }
-    .location-pill svg {
-      width: 16px;
-      height: 16px;
-    }
-    /* --- Contenu Share --- */
+    .location-pill svg { width: 16px; height: 16px; pointer-events: none; }
     .share-hero {
-      width: 100%;
-      max-width: 1200px;
-      margin: auto 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 20px 0 40px;
+      width: 100%; max-width: 1200px; margin: auto 0;
+      display: flex; flex-direction: column; align-items: flex-start;
+      text-align: left; padding: 20px 0 40px;
     }
     .eyebrow {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: rgba(14, 27, 50, 0.75);
-      margin-bottom: 12px;
+      font-size: 13px; font-weight: 800; letter-spacing: 1.6px;
+      text-transform: uppercase; color: rgba(14, 27, 50, 0.75); margin-bottom: 12px;
     }
     .share-hero h1 {
-      font-size: clamp(44px, 6.5vw, 84px);
-      font-weight: 800;
-      letter-spacing: -2px;
-      line-height: 1.05;
-      color: #0E1B32;
-      margin-bottom: 16px;
-      max-width: 760px;
+      font-size: clamp(44px, 6.5vw, 84px); font-weight: 800;
+      letter-spacing: -2px; line-height: 1.05; color: #0E1B32;
+      margin-bottom: 16px; max-width: 760px;
     }
     .share-text {
-      font-size: clamp(18px, 2.4vw, 24px);
-      font-weight: 600;
-      line-height: 1.45;
-      color: #0E1B32;
-      max-width: 620px;
-      margin-bottom: 22px;
+      font-size: clamp(18px, 2.4vw, 24px); font-weight: 600;
+      line-height: 1.45; color: #0E1B32; max-width: 620px; margin-bottom: 22px;
     }
     .divider {
-      width: 68px;
-      height: 4px;
-      background-color: #0E1B32;
-      border-radius: 999px;
-      margin-bottom: 26px;
-      opacity: 0.85;
+      width: 68px; height: 4px; background-color: #0E1B32;
+      border-radius: 999px; margin-bottom: 26px; opacity: 0.85;
     }
     .form-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background-color: #0E1B32;
-      color: #ffffff;
-      border: none;
-      padding: 16px 32px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 18px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(14, 27, 50, 0.28);
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      display: inline-flex; align-items: center; gap: 10px;
+      background-color: #0E1B32; color: #ffffff; border: none;
+      padding: 16px 32px; border-radius: 999px; font-family: inherit;
+      font-size: 18px; font-weight: 700; text-decoration: none;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(14, 27, 50, 0.28);
+      transition: transform 0.2s ease;
     }
-    .form-btn:hover {
-      transform: scale(1.04);
-    }
+    .form-btn:hover { transform: scale(1.04); }
     .form-note {
-      margin-top: 14px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #222631;
-      opacity: 0.85;
+      margin-top: 14px; font-size: 14px; font-weight: 600;
+      color: #222631; opacity: 0.85;
     }
-    /* --- Barre de navigation en bas --- */
     .bottom-nav {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
       width: min(940px, calc(100% - 28px));
       background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 999px;
-      padding: 10px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
+      border-radius: 999px; padding: 10px 8px;
+      display: flex; align-items: center; justify-content: space-around;
       box-shadow: 0 10px 30px rgba(14, 27, 50, 0.18);
     }
     .nav-item {
-      flex: 1;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      color: #0E1B32;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      padding: 6px 4px;
-      text-decoration: none;
-      position: relative;
-      transition: transform 0.15s ease;
+      flex: 1; border: none; background: transparent; font-family: inherit;
+      font-size: 13px; font-weight: 700; color: #0E1B32;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; cursor: pointer; padding: 8px 4px; text-decoration: none;
+      position: relative; transition: transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
-    .nav-item:hover {
-      transform: translateY(-2px);
-    }
-    .nav-item svg {
-      width: 22px;
-      height: 22px;
-    }
-    /* Share actif */
-    .nav-item.active {
-      color: #0E1B32;
-    }
+    .nav-item:hover { transform: translateY(-2px); }
+    .nav-item svg { width: 22px; height: 22px; pointer-events: none; }
     .nav-item.active::after {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background-color: #0E1B32;
-      position: absolute;
-      bottom: 0;
+      content: ""; width: 5px; height: 5px; border-radius: 50%;
+      background-color: #0E1B32; position: absolute; bottom: 0;
     }
-    .nav-divider {
-      width: 1px;
-      height: 30px;
-      background: rgba(14, 27, 50, 0.16);
-      flex-shrink: 0;
-    }
+    .nav-divider { width: 1px; height: 30px; background: rgba(14, 27, 50, 0.16); flex-shrink: 0; }
     @media (max-width: 600px) {
-      body {
-        padding: 18px 18px 110px;
-      }
+      body { padding: 18px 18px 110px; }
       .brand-logo { width: 42px; height: 42px; }
       .brand-text { font-size: 22px; }
       .location-pill { padding: 6px 12px; font-size: 12.5px; }
       .divider { width: 54px; height: 3px; }
       .form-btn { font-size: 16px; padding: 14px 26px; }
       .bottom-nav { padding: 8px 4px; bottom: 12px; }
-      .nav-item { font-size: 11px; }
+      .nav-item { font-size: 11px; padding: 8px 2px; }
       .nav-item svg { width: 20px; height: 20px; }
     }
   </style>
 </head>
 <body>
-  <!-- Voile de transition -->
   <div class="page-veil" id="pageVeil"></div>
-  <!-- Barre du haut -->
   <header class="top-bar">
     <a class="brand" href="home.html">
       <img class="brand-logo" src="logo.png" alt="Logo HowIGotIn">
@@ -274,7 +146,6 @@
       Nigeria
     </div>
   </header>
-  <!-- Contenu Share -->
   <main class="share-hero">
     <p class="eyebrow">Share your story</p>
     <h1>Help the next student</h1>
@@ -288,7 +159,6 @@
     </a>
     <p class="form-note">Takes 3 minutes · Anonymous option available</p>
   </main>
-  <!-- Barre de navigation en bas -->
   <nav class="bottom-nav" aria-label="Main navigation">
     <a class="nav-item" href="home.html">
       <svg viewBox="0 0 24 24" fill="currentColor">
@@ -297,7 +167,7 @@
       Home
     </a>
     <span class="nav-divider"></span>
-    <a class="nav-item" href="#">
+    <a class="nav-item" href="search.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <circle cx="11" cy="11" r="6.5"/>
         <path d="M16 16L20.5 20.5"/>
@@ -305,7 +175,7 @@
       Search
     </a>
     <span class="nav-divider"></span>
-    <a class="nav-item" href="#">
+    <a class="nav-item" href="profile.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <circle cx="12" cy="8" r="3.6"/>
         <path d="M5.5 19.5c1.4-3.1 4-4.5 6.5-4.5s5.1 1.4 6.5 4.5"/>
@@ -327,9 +197,7 @@
   <script>
     window.addEventListener('load', () => {
       const veil = document.getElementById('pageVeil');
-      requestAnimationFrame(() => {
-        veil.classList.add('hidden');
-      });
+      requestAnimationFrame(() => veil.classList.add('hidden'));
     });
   </script>
 </body>

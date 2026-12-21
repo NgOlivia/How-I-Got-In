@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HowIGotIn — Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      min-height: 100vh;
+      color: #0E1B32;
+      padding: 24px 24px 130px;
+      background-color: #d8dce8;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.84), rgba(255,255,255,0.55) 45%, rgba(255,255,255,0.14)),
+        linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.05) 50%, rgba(14,27,50,0.18)),
+        url('abuja.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-veil {
+      position: fixed; inset: 0; z-index: 99;
+      background: radial-gradient(circle, rgba(255,250,244,0.96), rgba(255,244,235,0.92));
+      backdrop-filter: blur(14px);
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+    }
+
+    .page-veil.hidden { display: block; opacity: 0; }
+
+    .top-bar {
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 0 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-logo { width: 52px; height: 52px; object-fit: contain; }
+    .brand-text { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+
+    .location-pill {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.85);
+      padding: 8px 16px; border-radius: 999px;
+      font-size: 14px; font-weight: 700;
+    }
+
+    .main-container {
+      width: 100%; max-width: 860px; margin: 0 auto; flex: 1;
+      padding: 10px 0 40px;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800; letter-spacing: -1.5px; margin-bottom: 20px;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.84);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.95);
+      border-radius: 26px; padding: 24px 22px;
+      box-shadow: 0 14px 36px rgba(14,27,50,0.14);
+      margin-bottom: 20px;
+    }
+
+    .form-title, .section-title { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+
+    .form-sub {
+      font-size: 14px; font-weight: 600;
+      color: rgba(14,27,50,0.72); margin-bottom: 18px; line-height: 1.5;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block; font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.9px;
+      color: rgba(14,27,50,0.65); margin-bottom: 5px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid rgba(14,27,50,0.16);
+      background: rgba(255,255,255,0.85);
+      border-radius: 14px; padding: 12px 14px;
+      font-family: inherit; font-size: 15px; font-weight: 600;
+      color: #0E1B32;
+    }
+
+    .field textarea { min-height: 90px; resize: vertical; }
+
+    .primary-btn, .secondary-btn, .remove-btn, .danger-btn, .view-btn, .link-btn {
+      font-family: inherit; font-weight: 700; cursor: pointer;
+      border: none; border-radius: 999px; text-decoration: none;
+      display: inline-block;
+    }
+
+    .primary-btn {
+      background: #0E1B32; color: white; font-size: 15px;
+      padding: 13px 26px; box-shadow: 0 8px 20px rgba(14,27,50,0.25);
+      margin-top: 4px;
+    }
+
+    .secondary-btn {
+      background: rgba(14,27,50,0.08); color: #0E1B32;
+      padding: 12px 22px; font-size: 14px;
+    }
+
+    .link-btn {
+      background: transparent; color: #0E1B32;
+      padding: 8px 0; text-decoration: underline; margin-top: 10px;
+    }
+
+    .landing-actions, .tracked-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .error-msg {
+      color: #9A3412; font-size: 13px; font-weight: 700;
+      margin-top: 8px; min-height: 16px;
+    }
+
+    .profile-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+    }
+
+    .profile-info { display: flex; align-items: center; gap: 14px; }
+
+    .profile-avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #0E1B32; color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .profile-name { font-size: 20px; font-weight: 800; }
+    .profile-meta { font-size: 14px; font-weight: 600; color: rgba(14,27,50,0.72); }
+
+    #editProfileBtn { margin-top: 16px; }
+    .feature-form { margin-top: 18px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: rgba(14,27,50,0.07);
+      border-radius: 16px; padding: 14px;
+    }
+
+    .stat-number { font-size: 26px; font-weight: 800; }
+    .stat-label { font-size: 12px; font-weight: 700; }
+
+    .tracked-card {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.92);
+      border-radius: 20px; padding: 16px 18px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 8px 22px rgba(14,27,50,0.1);
+    }
+
+    .application-heading { flex: 1; }
+    .tracked-name { font-size: 17px; font-weight: 800; }
+    .tracked-meta { font-size: 13px; font-weight: 600; color: rgba(14,27,50,0.72); margin-top: 2px; }
+
+    .view-btn { background: #0E1B32; color: white; padding: 8px 16px; font-size: 13px; }
+    .remove-btn, .danger-btn { background: rgba(217,107,67,0.16); color: #9A3412; padding: 8px 16px; font-size: 13px; }
+    .danger-btn { padding: 11px 22px; font-size: 14px; }
+
+    .application-editor {
+      width: 100%; display: grid; gap: 10px;
+      padding-top: 12px; border-top: 1px solid rgba(14,27,50,0.12);
+    }
+
+    .application-editor .field { margin: 0; }
+    .application-editor .primary-btn { justify-self: start; }
+    .application-message { font-size: 13px; font-weight: 700; }
+
+    .empty-state {
+      font-size: 15px; font-weight: 600; color: rgba(14,27,50,0.78);
+      background: rgba(255,255,255,0.65);
+      border-radius: 16px; padding: 18px; text-align: center;
+    }
+
+    .device-note { font-size: 12px; font-weight: 600; color: rgba(14,27,50,0.62); margin-top: 10px; }
+    .danger-card { border: 1px solid rgba(217,107,67,0.35); }
+    .hidden { display: none; }
+
+    .bottom-nav {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+      width: min(940px, calc(100% - 28px));
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.88);
+      border-radius: 999px; padding: 10px 8px;
+      display: flex; align-items: center; justify-content: space-around;
+      box-shadow: 0 10px 30px rgba(14,27,50,0.18); z-index: 20;
+    }
+
+    .nav-item {
+      flex: 1; font-size: 13px; font-weight: 700; color: #0E1B32;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 4px; padding: 8px 4px; text-decoration: none; position: relative;
+    }
+
+    .nav-item svg { width: 22px; height: 22px; }
+
+    .nav-item.active::after {
+      content: ""; width: 5px; height: 5px; border-radius: 50%;
+      background: #0E1B32; position: absolute; bottom: 0;
+    }
+
+    .nav-divider { width: 1px; height: 30px; background: rgba(14,27,50,0.16); }
+
+    @media (max-width: 600px) {
+      body { padding: 18px 16px 120px; }
+      .brand-logo { width: 42px; height: 42px; }
+      .brand-text { font-size: 22px; }
+      .glass-card { padding: 18px; }
+      .bottom-nav { padding: 8px 4px; bottom: 12px; }
+      .nav-item { font-size: 11px; }
+      .nav-item svg { width: 20px; height: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-veil" id="pageVeil"></div>
+
+  <header class="top-bar">
+    <a class="brand" href="home.html">
+      <img class="brand-logo" src="logo.png" alt="HowIGotIn logo">
+      <span class="brand-text">HowIGotIn</span>
+    </a>
+    <div class="location-pill">Nigeria</div>
+  </header>
+
+  <main class="main-container">
+    <h1 class="page-title">Your profile</h1>
+
+    <!-- Welcome -->
+    <section class="glass-card" id="landingCard">
+      <h2 class="form-title">Welcome to HowIGotIn</h2>
+      <p class="form-sub">
+        Create a profile to save your tracked applications on all your devices,
+        or sign in if you already have one.
+      </p>
+      <div class="landing-actions">
+        <button type="button" class="primary-btn" id="goCreateBtn">Create a profile</button>
+        <button type="button" class="secondary-btn" id="goSignInBtn">Sign in</button>
+      </div>
+      <p class="device-note">Powered by Supabase</p>
+    </section>
+
+    <!-- Create profile -->
+    <section class="glass-card hidden" id="createCard">
+      <h2 class="form-title">Create your profile</h2>
+
+      <form id="createForm">
+        <div class="field">
+          <label for="createFirstName">First name</label>
+          <input id="createFirstName" required maxlength="80">
+        </div>
+
+        <div class="field">
+          <label for="createUsername">Username</label>
+          <input id="createUsername" required minlength="3">
+        </div>
+
+        <div class="field">
+          <label for="createPassword">Password</label>
+          <input type="password" id="createPassword" required minlength="6">
+        </div>
+
+        <div class="field">
+          <label for="createDepartment">Department</label>
+          <select id="createDepartment" required>
+            <option>Computer Science</option>
+            <option>Software Engineering</option>
+            <option>Computer Engineering</option>
+            <option>Cyber Security</option>
+            <option>Data Science</option>
+            <option>Information Technology</option>
+            <option>Information System</option>
+            <option>ICT</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="createYear">Year</label>
+          <select id="createYear" required>
+            <option>1st year</option>
+            <option>2nd year</option>
+            <option>3rd year</option>
+            <option>4th year</option>
+          </select>
+        </div>
+
+        <p class="error-msg" id="createError" role="status"></p>
+        <button type="submit" class="primary-btn">Create profile</button>
+        <button type="button" class="link-btn" id="createBackBtn">← Back</button>
+      </form>
+    </section>
+
+    <!-- Sign in -->
+    <section class="glass-card hidden" id="signInCard">
+      <h2 class="form-title">Sign in</h2>
+      <p class="form-sub">Enter your username and password.</p>
+
+      <form id="signInForm">
+        <div class="field">
+          <label for="signInUsername">Username</label>
+          <input id="signInUsername" required>
+        </div>
+
+        <div class="field">
+          <label for="signInPassword">Password</label>
+          <input type="password" id="signInPassword" required>
+        </div>
+
+        <p class="error-msg" id="signInError" role="status"></p>
+        <button type="submit" class="primary-btn">Sign in</button>
+        <button type="button" class="link-btn" id="signInBackBtn">← Back</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="hidden">
+
+      <div class="glass-card">
+        <div class="profile-header">
+          <div class="profile-info">
+            <div class="profile-avatar" id="avatarInitial">?</div>
+            <div>
+              <div class="profile-name" id="profileGreeting">Hello</div>
+              <div class="profile-meta" id="profileMeta"></div>
+            </div>
+          </div>
+
+          <button type="button" class="secondary-btn" id="logoutBtn">Log out</button>
+        </div>
+
+        <button type="button" class="secondary-btn" id="editProfileBtn">Edit profile</button>
+
+        <form id="editProfileForm" class="hidden feature-form">
+          <div class="field">
+            <label for="editFirstName">First name</label>
+            <input id="editFirstName" required maxlength="80">
+          </div>
+
+          <div class="field">
+            <label for="editDepartment">Department</label>
+            <select id="editDepartment" required>
+              <option>Computer Science</option>
+              <option>Software Engineering</option>
+              <option>Computer Engineering</option>
+              <option>Cyber Security</option>
+              <option>Data Science</option>
+              <option>Information Technology</option>
+              <option>Information System</option>
+              <option>ICT</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="editYear">Year</label>
+            <select id="editYear" required>
+              <option>1st year</option>
+              <option>2nd year</option>
+              <option>3rd year</option>
+              <option>4th year</option>
+            </select>
+          </div>
+
+          <button type="submit" class="primary-btn">Save profile</button>
+          <button type="button" class="secondary-btn" id="cancelEditProfile">Cancel</button>
+        </form>
+
+        <p class="error-msg" id="editProfileMessage" role="status"></p>
+      </div>
+
+      <div class="glass-card">
+        <h2 class="section-title">Application overview</h2>
+        <div class="stats-grid" id="applicationStats"></div>
+      </div>
+
+      <div class="glass-card">
+        <h2 class="section-title">Tracked applications</h2>
+        <div id="trackedList"></div>
+        <p class="device-note">Synced with your account.</p>
+      </div>
+
+      <div class="glass-card danger-card">
+        <h2 class="section-title" style="color:#9A3412;">Danger zone</h2>
+        <p class="form-sub">
+          Deleting your account permanently removes your profile
+          and tracked applications.
+        </p>
+        <button type="button" class="danger-btn" id="deleteAccountBtn">
+          Delete my account
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="nav-item" href="home.html">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3.2L3 10.5V20a1 1 0 001 1h5.5v-5.5h5V21H20a1 1 0 001-1v-9.5L12 3.2z"/>
+      </svg>
+      Home
+    </a>
+    <span class="nav-divider"></span>
+    <a class="nav-item" href="search.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.5"/>
+        <path d="M16 16L20.5 20.5"/>
+      </svg>
+      Search
+    </a>
+    <span class="nav-divider"></span>
+    <a class="nav-item active" href="profile.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="12" cy="8" r="3.6"/>
+        <path d="M5.5 19.5c1.4-3.1 4-4.5 6.5-4.5s5.1 1.4 6.5 4.5"/>
+      </svg>
+      Profile
+    </a>
+    <span class="nav-divider"></span>
+    <a class="nav-item" href="share.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="17.5" cy="5.5" r="2.3"/>
+        <circle cx="6.5" cy="12" r="2.3"/>
+        <circle cx="17.5" cy="18.5" r="2.3"/>
+        <path d="M8.6 11L15.4 6.6M8.6 13L15.4 17.4"/>
+      </svg>
+      Share
+    </a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <script>
+    const el = id => document.getElementById(id);
+
+    const statuses = [
+      'To Apply',
+      'Application Sent',
+      'Interview',
+      'Accepted',
+      'Rejected'
+    ];
+
+    let currentProfile = null;
+
+    function usernameToEmail(username) {
+      return username.trim().toLowerCase() + '@howigotin.app';
+    }
+
+    function showOnly(section) {
+      const sections = ['landingCard', 'createCard', 'signInCard', 'dashboard'];
+      sections.forEach(id => el(id).classList.add('hidden'));
+
+      if (section === 'landing') el('landingCard').classList.remove('hidden');
+      if (section === 'create') el('createCard').classList.remove('hidden');
+      if (section === 'signin') el('signInCard').classList.remove('hidden');
+      if (section === 'dashboard') el('dashboard').classList.remove('hidden');
+    }
+
+    function showLanding() {
+      currentProfile = null;
+      el('createForm').reset();
+      el('signInForm').reset();
+      el('createError').textContent = '';
+      el('signInError').textContent = '';
+      el('editProfileForm').classList.add('hidden');
+      showOnly('landing');
+    }
+
+    async function showDashboard(profile) {
+      currentProfile = profile;
+
+      el('avatarInitial').textContent =
+        (profile.first_name || 'S').charAt(0).toUpperCase();
+
+      el('profileGreeting').textContent = 'Hello, ' + profile.first_name;
+      el('profileMeta').textContent =
+        '@' + profile.username + ' · ' + profile.department + ' · ' + profile.year;
+
+      el('editProfileForm').classList.add('hidden');
+      showOnly('dashboard');
+      await renderTracked();
+    }
+
+    function renderStats(items) {
+      const container = el('applicationStats');
+      container.replaceChildren();
+
+      const counts = [
+        ['Total tracked', items.length],
+        ...statuses.map(status => [
+          status,
+          items.filter(item => (item.status || 'To Apply') === status).length
+        ])
+      ];
+
+      counts.forEach(([label, count]) => {
+        const tile = document.createElement('div');
+        tile.className = 'stat-tile';
+
+        const number = document.createElement('div');
+        number.className = 'stat-number';
+        number.textContent = count;
+
+        const caption = document.createElement('div');
+        caption.className = 'stat-label';
+        caption.textContent = label;
+
+        tile.append(number, caption);
+        container.append(tile);
+      });
+    }
+
+    async function renderTracked() {
+      const list = el('trackedList');
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (!user) return;
+
+      const { data, error } = await supabaseClient
+        .from('tracked_applications')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      list.replaceChildren();
+
+      if (error) {
+        list.textContent = 'Could not load tracked applications.';
+        return;
+      }
+
+      const items = data || [];
+      renderStats(items);
+
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'No tracked applications yet. Visit Search to add one.';
+        list.append(empty);
+        return;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'tracked-card';
+
+        const heading = document.createElement('div');
+        heading.className = 'application-heading';
+
+        const name = document.createElement('div');
+        name.className = 'tracked-name';
+        name.textContent = item.place_name || 'Application';
+
+        const meta = document.createElement('div');
+        meta.className = 'tracked-meta';
+        meta.textContent = [
+          item.city,
+          item.year,
+          item.date_added ? 'Added ' + item.date_added : ''
+        ].filter(Boolean).join(' · ');
+
+        heading.append(name, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'tracked-actions';
+
+        const view = document.createElement('a');
+        view.className = 'view-btn';
+        view.href = 'place.html?id=' + encodeURIComponent(item.place_id);
+        view.textContent = 'View details';
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'remove-btn';
+        remove.textContent = 'Remove';
+
+        actions.append(view, remove);
+
+        const form = document.createElement('form');
+        form.className = 'application-editor';
+
+        const statusField = document.createElement('div');
+        statusField.className = 'field';
+
+        const statusLabel = document.createElement('label');
+        statusLabel.textContent = 'Application status';
+
+        const statusSelect = document.createElement('select');
+        statuses.forEach(status => {
+          const option = document.createElement('option');
+          option.value = status;
+          option.textContent = status;
+          statusSelect.append(option);
+        });
+
+        statusSelect.value = statuses.includes(item.status) ? item.status : 'To Apply';
+
+        statusLabel.append(statusSelect);
+        statusField.append(statusLabel);
+
+        const notesField = document.createElement('div');
+        notesField.className = 'field';
+
+        const notesLabel = document.createElement('label');
+        notesLabel.textContent = 'Personal notes';
+
+        const notes = document.createElement('textarea');
+        notes.placeholder = 'e.g. Follow up on Monday';
+        notes.maxLength = 3000;
+        notes.value = item.personal_notes || '';
+
+        notesLabel.append(notes);
+        notesField.append(notesLabel);
+
+        const save = document.createElement('button');
+        save.type = 'submit';
+        save.className = 'primary-btn';
+        save.textContent = 'Save changes';
+
+        const message = document.createElement('p');
+        message.className = 'application-message';
+        message.setAttribute('role', 'status');
+
+        form.append(statusField, notesField, save, message);
+
+        form.addEventListener('submit', async event => {
+          event.preventDefault();
+          save.disabled = true;
+          message.textContent = '';
+
+          const newStatus = statusSelect.value;
+          const newNotes = notes.value.trim();
+
+          try {
+            const { error } = await supabaseClient
+              .from('tracked_applications')
+              .update({
+                status: newStatus,
+                personal_notes: newNotes
+              })
+              .eq('id', item.id)
+              .eq('user_id', user.id);
+
+            if (error) {
+              message.textContent = 'Could not save: ' + error.message;
+              return;
+            }
+
+            item.status = newStatus;
+            item.personal_notes = newNotes;
+            renderStats(items);
+            message.textContent = 'Changes saved.';
+          } catch (error) {
+            message.textContent = 'Could not save changes.';
+          } finally {
+            save.disabled = false;
+          }
+        });
+
+        remove.addEventListener('click', async () => {
+          if (!confirm('Remove this tracked application?')) return;
+
+          const { error } = await supabaseClient
+            .from('tracked_applications')
+            .delete()
+            .eq('id', item.id)
+            .eq('user_id', user.id);
+
+          if (error) {
+            message.textContent = 'Could not remove: ' + error.message;
+            return;
+          }
+
+          await renderTracked();
+        });
+
+        card.append(heading, actions, form);
+        list.append(card);
+      });
+    }
+
+    async function loadProfileAndShow(user) {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
+      if (error || !data) {
+        await supabaseClient.auth.signOut();
+        showLanding();
+        return;
+      }
+
+      await showDashboard(data);
+    }
+
+    el('goCreateBtn').addEventListener('click', () => showOnly('create'));
+    el('goSignInBtn').addEventListener('click', () => showOnly('signin'));
+    el('createBackBtn').addEventListener('click', showLanding);
+    el('signInBackBtn').addEventListener('click', showLanding);
+
+    el('createForm').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const message = el('createError');
+      message.textContent = '';
+
+      const first_name = el('createFirstName').value.trim();
+      const username = el('createUsername').value.trim().toLowerCase();
+      const password = el('createPassword').value;
+      const department = el('createDepartment').value;
+      const year = el('createYear').value;
+
+      if (!first_name || username.length < 3 || password.length < 6) {
+        message.textContent = 'Check your name, username and password.';
+        return;
+      }
+
+      const { data: existing, error: lookupError } = await supabaseClient
+        .from('profiles')
+        .select('username')
+        .eq('username', username)
+        .maybeSingle();
+
+      if (lookupError) {
+        message.textContent = 'Could not check username.';
+        return;
+      }
+
+      if (existing) {
+        message.textContent = 'This username is already taken.';
+        return;
+      }
+
+      const { data: authData, error: authError } =
+        await supabaseClient.auth.signUp({
+          email: usernameToEmail(username),
+          password
+        });
+
+      if (authError || !authData.user) {
+        message.textContent = authError?.message || 'Could not create account.';
+        return;
+      }
+
+      if (!authData.session) {
+        message.textContent = 'Account created. Email confirmation is required before signing in.';
+        return;
+      }
+
+      const { error: profileError } = await supabaseClient
+        .from('profiles')
+        .insert({
+          id: authData.user.id,
+          first_name,
+          username,
+          department,
+          year
+        });
+
+      if (profileError) {
+        message.textContent = 'Could not save profile: ' + profileError.message;
+        return;
+      }
+
+      await loadProfileAndShow(authData.user);
+    });
+
+    el('signInForm').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const message = el('signInError');
+      message.textContent = '';
+
+      const username = el('signInUsername').value.trim().toLowerCase();
+      const password = el('signInPassword').value;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: usernameToEmail(username),
+        password
+      });
+
+      if (error || !data.user) {
+        message.textContent = 'Incorrect username or password.';
+        return;
+      }
+
+      await loadProfileAndShow(data.user);
+    });
+
+    el('editProfileBtn').addEventListener('click', () => {
+      if (!currentProfile) return;
+
+      el('editFirstName').value = currentProfile.first_name || '';
+      el('editDepartment').value = currentProfile.department || '';
+      el('editYear').value = currentProfile.year || '';
+      el('editProfileMessage').textContent = '';
+      el('editProfileForm').classList.remove('hidden');
+    });
+
+    el('cancelEditProfile').addEventListener('click', () => {
+      el('editProfileForm').classList.add('hidden');
+    });
+
+    el('editProfileForm').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const message = el('editProfileMessage');
+      const first_name = el('editFirstName').value.trim();
+      const department = el('editDepartment').value;
+      const year = el('editYear').value;
+
+      if (!first_name) {
+        message.textContent = 'Enter your first name.';
+        return;
+      }
+
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (!user) {
+        message.textContent = 'Please sign in again.';
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .update({ first_name, department, year })
+        .eq('id', user.id)
+        .select('*')
+        .single();
+
+      if (error || !data) {
+        message.textContent = 'Could not save profile.';
+        return;
+      }
+
+      await showDashboard(data);
+      message.textContent = 'Profile saved.';
+    });
+
+    el('logoutBtn').addEventListener('click', async () => {
+      await supabaseClient.auth.signOut();
+      showLanding();
+    });
+
+    el('deleteAccountBtn').addEventListener('click', async () => {
+      const confirmed = confirm(
+        'Delete your account and all your tracked applications permanently?'
+      );
+      if (!confirmed) return;
+
+      const { error } = await supabaseClient.rpc('delete_own_account');
+
+      if (error) {
+        alert('Could not delete account: ' + error.message);
+        return;
+      }
+
+      await supabaseClient.auth.signOut();
+      showLanding();
+    });
+
+    window.addEventListener('load', async () => {
+      el('pageVeil').classList.add('hidden');
+
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (user) {
+        await loadProfileAndShow(user);
+      } else {
+        showLanding();
+      }
+    });
+  </script>
+</body>
+</html>

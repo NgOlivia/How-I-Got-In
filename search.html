@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HowIGotIn — Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      min-height: 100vh;
+      color: #0E1B32;
+      padding: 24px 24px 130px;
+      background-color: #d8dce8;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0.14) 100%),
+        linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 50%, rgba(14,27,50,0.18) 100%),
+        url('abuja.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar, .search-hero, .search-bar, .results-section {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .search-hero { animation-delay: 0.08s; }
+    .search-bar { animation-delay: 0.16s; }
+    .results-section { animation-delay: 0.24s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .page-veil {
+      position: fixed; inset: 0; z-index: 99;
+      background: radial-gradient(circle at center, rgba(255, 250, 244, 0.96) 0%, rgba(255, 244, 235, 0.92) 100%);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      opacity: 1; pointer-events: none; transition: opacity 0.7s ease;
+    }
+    .page-veil.hidden { opacity: 0; }
+    .top-bar {
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 0 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-logo { width: 52px; height: 52px; object-fit: contain; }
+    .brand-text { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: #0E1B32; }
+    .location-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 8px 16px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; color: #0E1B32;
+      box-shadow: 0 4px 14px rgba(14, 27, 50, 0.08);
+    }
+    .location-pill svg { width: 16px; height: 16px; pointer-events: none; }
+    .main-container {
+      width: 100%; max-width: 1200px; margin: 0 auto; flex: 1;
+      display: flex; flex-direction: column; padding: 16px 0 40px;
+    }
+    .search-hero { width: 100%; margin-bottom: 22px; text-align: left; }
+    .search-hero h1 {
+      font-size: clamp(32px, 4.5vw, 60px); font-weight: 800;
+      letter-spacing: -1.8px; line-height: 1.05; color: #0E1B32;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .search-bar {
+      width: 100%; max-width: 980px; margin: 0 auto 28px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 14px 34px rgba(14, 27, 50, 0.14);
+    }
+    .search-segment { flex: 1.2; display: flex; flex-direction: column; padding: 6px 10px; min-width: 0; }
+    .search-segment label {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.8px; color: rgba(14, 27, 50, 0.65); margin-bottom: 2px;
+    }
+    .search-segment select {
+      border: none; outline: none; background: transparent;
+      font-family: inherit; font-size: 14px; font-weight: 700; color: #0E1B32;
+      cursor: pointer; width: 100%;
+    }
+    .search-divider { width: 1px; height: 38px; background: rgba(14, 27, 50, 0.16); flex-shrink: 0; }
+    .all-btn {
+      border: none; background: rgba(14, 27, 50, 0.07); color: #0E1B32;
+      font-family: inherit; font-size: 13.5px; font-weight: 800;
+      padding: 12px 16px; border-radius: 999px; cursor: pointer;
+      transition: background-color 0.2s ease; flex-shrink: 0;
+    }
+    .all-btn:hover { background: rgba(14, 27, 50, 0.14); }
+    .search-btn {
+      border: none; background: #0E1B32; color: #ffffff;
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(14, 27, 50, 0.3);
+      transition: transform 0.2s ease;
+    }
+    .search-btn:hover { transform: scale(1.06); }
+    .search-btn svg { width: 21px; height: 21px; pointer-events: none; }
+    .results-section {
+      width: 100%; max-width: 980px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .results-count { font-size: 14px; font-weight: 700; color: rgba(14, 27, 50, 0.78); margin-bottom: 2px; }
+    .place-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px; padding: 20px 22px;
+      box-shadow: 0 10px 28px rgba(14, 27, 50, 0.12);
+      display: flex; flex-direction: column; gap: 8px; text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .place-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(14, 27, 50, 0.18); }
+    .place-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .place-name { font-size: 20px; font-weight: 800; color: #0E1B32; }
+    .place-meta { font-size: 14px; font-weight: 600; color: rgba(14, 27, 50, 0.75); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
+    .badge {
+      font-size: 12px; font-weight: 800; padding: 4px 12px;
+      border-radius: 999px; background: rgba(14, 27, 50, 0.08); color: #0E1B32;
+    }
+    .badge.refusal { background: rgba(217, 107, 67, 0.16); color: #9A3412; }
+    .place-channel { font-size: 14px; font-weight: 600; color: #0E1B32; }
+    .place-advice {
+      font-size: 13.5px; font-style: italic; color: rgba(14, 27, 50, 0.85);
+      background: rgba(255, 255, 255, 0.55); border-left: 3px solid #0E1B32;
+      padding: 8px 12px; border-radius: 8px; margin-top: 4px;
+    }
+    .place-footer { font-size: 12px; font-weight: 600; color: rgba(14, 27, 50, 0.65); margin-top: 4px; }
+    .details-link {
+      align-self: flex-start; margin-top: 6px; text-decoration: none;
+      background: #0E1B32; color: #ffffff; font-size: 13.5px; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px; transition: transform 0.15s ease;
+    }
+    .details-link:hover { transform: scale(1.03); }
+    .empty-message {
+      background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(10px);
+      border-radius: 20px; padding: 24px; text-align: center;
+      font-weight: 700; color: #0E1B32;
+    }
+    .bottom-nav {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+      width: min(940px, calc(100% - 28px));
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 999px; padding: 10px 8px;
+      display: flex; align-items: center; justify-content: space-around;
+      box-shadow: 0 10px 30px rgba(14, 27, 50, 0.18); z-index: 20;
+    }
+    .nav-item {
+      flex: 1; border: none; background: transparent; font-family: inherit;
+      font-size: 13px; font-weight: 700; color: #0E1B32;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; cursor: pointer; padding: 8px 4px; text-decoration: none;
+      position: relative; transition: transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-item:hover { transform: translateY(-2px); }
+    .nav-item svg { width: 22px; height: 22px; pointer-events: none; }
+    .nav-item.active::after {
+      content: ""; width: 5px; height: 5px; border-radius: 50%;
+      background-color: #0E1B32; position: absolute; bottom: 0;
+    }
+    .nav-divider { width: 1px; height: 30px; background: rgba(14, 27, 50, 0.16); flex-shrink: 0; }
+    @media (max-width: 760px) {
+      body { padding: 18px 16px 120px; }
+      .brand-logo { width: 42px; height: 42px; }
+      .brand-text { font-size: 22px; }
+      .location-pill { padding: 6px 12px; font-size: 12.5px; }
+      .search-hero h1 { font-size: clamp(26px, 7.5vw, 38px); }
+      .search-bar { flex-wrap: wrap; border-radius: 26px; padding: 12px; }
+      .search-segment { flex: 1 1 45%; padding: 6px 8px; }
+      .search-divider { display: none; }
+      .all-btn { flex: 1 1 40%; text-align: center; padding: 10px; }
+      .search-btn { margin-left: auto; }
+      .place-card { padding: 16px; }
+      .bottom-nav { padding: 8px 4px; bottom: 12px; }
+      .nav-item { font-size: 11px; padding: 8px 2px; }
+      .nav-item svg { width: 20px; height: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-veil" id="pageVeil"></div>
+  <header class="top-bar">
+    <a class="brand" href="home.html">
+      <img class="brand-logo" src="logo.png" alt="Logo HowIGotIn">
+      <span class="brand-text">HowIGotIn</span>
+    </a>
+    <div class="location-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/>
+        <circle cx="12" cy="10" r="2.5"/>
+      </svg>
+      Nigeria
+    </div>
+  </header>
+  <main class="main-container">
+    <section class="search-hero">
+      <h1>Find your internship</h1>
+    </section>
+    <section class="search-bar">
+      <div class="search-segment">
+        <label for="fieldFilter">Faculty / Department</label>
+        <select id="fieldFilter">
+          <option value="all">All Computing &amp; IT</option>
+          <optgroup label="Computing & Information Technology">
+            <option value="Computer Science">Computer Science</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Computer Engineering">Computer Engineering</option>
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Information System">Information System</option>
+            <option value="ICT">ICT</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-segment">
+        <label for="yearFilter">Year</label>
+        <select id="yearFilter">
+          <option value="all">All years</option>
+          <option value="1st year">1st year</option>
+          <option value="2nd year">2nd year</option>
+          <option value="3rd year">3rd year</option>
+          <option value="4th year">4th year</option>
+        </select>
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-segment">
+        <label for="companyFilter">Company</label>
+        <select id="companyFilter">
+          <option value="all">All companies</option>
+          <option value="NIGCOMSAT">NIGCOMSAT</option>
+          <option value="Galaxy Uniprep Center">Galaxy Uniprep Center</option>
+        </select>
+      </div>
+      <button type="button" class="all-btn" id="allBtn">All</button>
+      <button type="button" class="search-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="M16 16L20.5 20.5"/>
+        </svg>
+      </button>
+    </section>
+    <section class="results-section">
+      <p class="results-count" id="resultsCount"></p>
+      <div id="resultsList" style="display:flex; flex-direction:column; gap:16px;"></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="nav-item" href="home.html">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3.2L3 10.5V20a1 1 0 001 1h5.5v-5.5h5V21H20a1 1 0 001-1v-9.5L12 3.2z"/>
+      </svg>
+      Home
+    </a>
+    <span class="nav-divider"></span>
+    <a class="nav-item active" href="search.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.5"/>
+        <path d="M16 16L20.5 20.5"/>
+      </svg>
+      Search
+    </a>
+    <span class="nav-divider"></span>
+    <a class="nav-item" href="profile.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="12" cy="8" r="3.6"/>
+        <path d="M5.5 19.5c1.4-3.1 4-4.5 6.5-4.5s5.1 1.4 6.5 4.5"/>
+      </svg>
+      Profile
+    </a>
+    <span class="nav-divider"></span>
+    <a class="nav-item" href="share.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="17.5" cy="5.5" r="2.3"/>
+        <circle cx="6.5" cy="12" r="2.3"/>
+        <circle cx="17.5" cy="18.5" r="2.3"/>
+        <path d="M8.6 11L15.4 6.6"/>
+        <path d="M8.6 13L15.4 17.4"/>
+      </svg>
+      Share
+    </a>
+  </nav>
+  <script src="data.js"></script>
+  <script>
+    const fieldFilter = document.getElementById('fieldFilter');
+    const yearFilter = document.getElementById('yearFilter');
+    const companyFilter = document.getElementById('companyFilter');
+    const allBtn = document.getElementById('allBtn');
+    const searchBtn = document.getElementById('searchBtn');
+    const resultsList = document.getElementById('resultsList');
+    const resultsCount = document.getElementById('resultsCount');
+    function renderResults() {
+      const selectedField = fieldFilter.value;
+      const selectedYear = yearFilter.value;
+      const selectedCompany = companyFilter.value;
+      const filtered = places.filter((place) => {
+        const matchField =
+          selectedField === 'all' ||
+          place.department === selectedField ||
+          place.faculty === selectedField;
+        const matchYear =
+          selectedYear === 'all' || place.studyYear === selectedYear;
+        const matchCompany =
+          selectedCompany === 'all' || place.name === selectedCompany;
+        return matchField && matchYear && matchCompany;
+      });
+      resultsList.innerHTML = '';
+      if (filtered.length === 0) {
+        resultsCount.textContent = "";
+        resultsList.innerHTML = `<div class="empty-message">No places match your filters yet.<br>Try another faculty, year or company.</div>`;
+        return;
+      }
+      resultsCount.textContent = `${filtered.length} place${filtered.length > 1 ? 's' : ''} found`;
+      filtered.forEach((place) => {
+        const card = document.createElement('article');
+        card.className = 'place-card';
+        card.innerHTML = `
+          <div class="place-header">
+            <div class="place-name">${place.name}</div>
+            <div class="place-meta">${place.city} · ${place.year}</div>
+          </div>
+          <div class="badges">
+            <span class="badge">${place.department}</span>
+            <span class="badge">${place.studyYear}</span>
+            ${place.refusals ? `<span class="badge refusal">${place.refusals}</span>` : ""}
+          </div>
+          <div class="place-channel">${place.channel}</div>
+          <div class="place-advice">“${place.advice}”</div>
+          <div class="place-footer">Testimony published with first name — ${place.displayName}</div>
+          <a class="details-link" href="place.html?id=${place.id}">View details →</a>
+        `;
+        resultsList.appendChild(card);
+      });
+    }
+    allBtn.addEventListener('click', () => {
+      fieldFilter.value = 'all';
+      yearFilter.value = 'all';
+      companyFilter.value = 'all';
+      renderResults();
+    });
+    searchBtn.addEventListener('click', renderResults);
+    window.addEventListener('load', () => {
+      const veil = document.getElementById('pageVeil');
+      requestAnimationFrame(() => veil.classList.add('hidden'));
+      renderResults();
+    });
+  </script>
+</body>
+</html>
