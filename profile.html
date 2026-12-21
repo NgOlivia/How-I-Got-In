@@ -277,21 +277,22 @@
     <!-- Create profile -->
     <section class="glass-card hidden" id="createCard">
       <h2 class="form-title">Create your profile</h2>
+      <p class="form-sub">No spaces in username — letters, numbers, dots, hyphens and underscores only.</p>
 
       <form id="createForm">
         <div class="field">
           <label for="createFirstName">First name</label>
-          <input id="createFirstName" required maxlength="80">
+          <input id="createFirstName" required maxlength="80" placeholder="e.g. Olivia">
         </div>
 
         <div class="field">
           <label for="createUsername">Username</label>
-          <input id="createUsername" required minlength="3">
+          <input id="createUsername" required minlength="3" maxlength="30" placeholder="e.g. olivia01">
         </div>
 
         <div class="field">
           <label for="createPassword">Password</label>
-          <input type="password" id="createPassword" required minlength="6">
+          <input type="password" id="createPassword" required minlength="6" placeholder="At least 6 characters">
         </div>
 
         <div class="field">
@@ -748,6 +749,11 @@
 
       if (!first_name || username.length < 3 || password.length < 6) {
         message.textContent = 'Check your name, username and password.';
+        return;
+      }
+
+      if (!/^[a-z0-9._-]+$/.test(username)) {
+        message.textContent = 'Username can only contain letters, numbers, dots, hyphens and underscores (no spaces).';
         return;
       }
 
